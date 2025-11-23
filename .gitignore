@@ -1,0 +1,64 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### Environment Variables ###
+.env
+.env.local
+.env.*.local
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Development/Progress Files (exclude from personal repo) ###
+AI_VERIFICATION_REPORT.md
+ALTERNATIVE_LINKEDIN_APIS.md
+APPLICATION_TRACKING_GUIDE.md
+APPLICATION_TRACKING_IMPLEMENTATION.md
+BACKEND_API_DOCUMENTATION.md
+BACKEND_FRONTEND_FIXES.md
+BIAS_AUDIT_EXPLANATION.md
+CRITICAL_FIXES_APPLIED.md
+DEBUG_INSTRUCTIONS.md
+END_TO_END_TESTING_GUIDE.md
+FINAL_DEBUG_STEPS.md
+FINAL_FIX_SUMMARY.md
+FRONTEND_BACKEND_INTEGRATION_FIXES.md
+FRONTEND_EMAIL_MONITORING_UPDATES.md
+GIT_DEPLOYMENT_SUMMARY.md
+IEEE_REPORT_REVIEW.md
+IEEE_TSYP13_COMPLIANCE_AUDIT_REPORT.md
+JOB_SCRAPER_DEBUG_GUIDE.md
+JOB_SCRAPING_SETUP.md
+MANUAL_LINKEDIN_GUIDE.md
+MULTI_USER_EMAIL_MONITORING_GUIDE.md
+PROBLEM_SOLUTION_DIAGRAM.md
+QUICK_FIX_SUMMARY.md
+test-job-scraping.md

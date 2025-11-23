@@ -1,0 +1,1172 @@
+2025-11-17 12:17:16 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-11-17 12:17:16 [main] INFO  c.u.b.UtopiahireBackendApplication - Starting UtopiahireBackendApplication using Java 22.0.2 with PID 35324 (C:\Users\islem\OneDrive\Bureau\pfe\TSYP\BACK-END\target\classes started by islem in C:\Users\islem\OneDrive\Bureau\pfe\TSYP\BACK-END)
+2025-11-17 12:17:16 [main] DEBUG c.u.b.UtopiahireBackendApplication - Running with Spring Boot v3.4.0, Spring v6.2.0
+2025-11-17 12:17:16 [main] INFO  c.u.b.UtopiahireBackendApplication - The following 1 profile is active: "dev"
+2025-11-17 12:17:16 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-11-17 12:17:16 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 35 ms. Found 3 JPA repository interfaces.
+2025-11-17 12:17:17 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-11-17 12:17:17 [main] INFO  o.a.c.core.AprLifecycleListener - Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+2025-11-17 12:17:17 [main] INFO  o.a.c.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+2025-11-17 12:17:17 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2025-11-17 12:17:17 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-11-17 12:17:17 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.33]
+2025-11-17 12:17:17 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-11-17 12:17:17 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1146 ms
+2025-11-17 12:17:17 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-11-17 12:17:17 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.2.Final
+2025-11-17 12:17:17 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-11-17 12:17:18 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-11-17 12:17:18 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'org.springframework.jdbc.datasource.DriverManagerDataSource@7fe8c7db']
+	Database driver: undefined/unknown
+	Database version: 3.45.1
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-11-17 12:17:18 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-11-17 12:17:18 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists applications
+2025-11-17 12:17:18 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists session_data
+2025-11-17 12:17:18 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists users
+2025-11-17 12:17:18 [main] DEBUG org.hibernate.SQL - 
+    create table applications (
+        match_score float,
+        semantic_score float,
+        skill_match_score float,
+        applied_at timestamp not null,
+        id integer,
+        updated_at timestamp,
+        user_id bigint not null,
+        status varchar(20) not null check (status in ('PENDING','REVIEWED','INTERVIEW','REJECTED','WITHDRAWN')),
+        job_id varchar(100) not null,
+        cover_letter TEXT,
+        primary key (id)
+    )
+2025-11-17 12:17:18 [main] DEBUG org.hibernate.SQL - 
+    create table session_data (
+        expiration bigint not null,
+        session_id varchar(36) not null,
+        anonymized_data TEXT not null,
+        primary key (session_id)
+    )
+2025-11-17 12:17:18 [main] DEBUG org.hibernate.SQL - 
+    create table users (
+        accountNonExpired boolean not null,
+        accountNonLocked boolean not null,
+        credentialsNonExpired boolean not null,
+        email_monitoring_enabled boolean,
+        enabled boolean not null,
+        monitoring_email_port integer,
+        created_at timestamp not null,
+        id integer,
+        last_login timestamp,
+        role varchar(20) not null check (role in ('USER','ADMIN')),
+        username varchar(50) not null unique,
+        email varchar(100) unique,
+        githubUsername varchar(100),
+        monitoring_email varchar(100),
+        monitoring_email_host varchar(100),
+        linkedinUrl varchar(200),
+        monitoring_email_password varchar(500),
+        passwordHash varchar(255) not null,
+        primary key (id)
+    )
+2025-11-17 12:17:18 [main] DEBUG org.hibernate.SQL - 
+    create index idx_user_id 
+       on applications (user_id)
+2025-11-17 12:17:18 [main] DEBUG org.hibernate.SQL - 
+    create index idx_job_id 
+       on applications (job_id)
+2025-11-17 12:17:18 [main] DEBUG org.hibernate.SQL - 
+    create index idx_session_expiration 
+       on session_data (expiration)
+2025-11-17 12:17:18 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-11-17 12:17:19 [main] DEBUG c.u.b.filter.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2025-11-17 12:17:19 [main] INFO  c.u.backend.service.JobService - 🚀 Initializing job database with dataset...
+2025-11-17 12:17:19 [main] INFO  c.u.b.service.DatasetParserService - 🔍 Parsing resume dataset from: C:\Users\islem\OneDrive\Bureau\pfe\TSYP\archive\Resume\Resume.csv
+2025-11-17 12:17:19 [main] ERROR c.u.b.service.DatasetParserService - Failed to parse dataset: C:\Users\islem\OneDrive\Bureau\pfe\TSYP\archive\Resume\Resume.csv (The system cannot find the path specified)
+java.io.FileNotFoundException: C:\Users\islem\OneDrive\Bureau\pfe\TSYP\archive\Resume\Resume.csv (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:213)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:152)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:106)
+	at java.base/java.io.FileReader.<init>(FileReader.java:60)
+	at com.utopiahire.backend.service.DatasetParserService.parseDataset(DatasetParserService.java:37)
+	at com.utopiahire.backend.service.JobService.initialize(JobService.java:35)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:423)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1794)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:601)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:336)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:288)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:334)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:199)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1568)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1514)
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:913)
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791)
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:240)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1371)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1208)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:336)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:288)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:334)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:199)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1122)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1093)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1030)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:987)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.utopiahire.backend.UtopiahireBackendApplication.main(UtopiahireBackendApplication.java:30)
+2025-11-17 12:17:19 [main] WARN  c.u.b.service.DatasetParserService - Dataset not parsed yet. Call parseDataset() first.
+2025-11-17 12:17:19 [main] INFO  c.u.backend.service.JobService - ✅ Loaded 11 jobs (11 sample + 0 from dataset)
+2025-11-17 12:17:19 [main] INFO  c.u.backend.service.JobService - 📊 Dataset insights:
+2025-11-17 12:17:19 [main] INFO  c.u.backend.service.JobService -    Total unique skills: 0
+2025-11-17 12:17:19 [main] INFO  c.u.backend.service.JobService -    Categories: 0
+2025-11-17 12:17:19 [main] INFO  o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2025-11-17 12:17:19 [main] WARN  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2025-11-17 12:17:19 [main] INFO  c.utopiahire.backend.config.AiConfig - Initializing Stanford CoreNLP pipeline...
+2025-11-17 12:17:19 [main] INFO  c.utopiahire.backend.config.AiConfig - CoreNLP pipeline initialized successfully
+2025-11-17 12:17:19 [main] INFO  e.s.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+2025-11-17 12:17:19 [main] INFO  e.s.nlp.pipeline.StanfordCoreNLP - Adding annotator pos
+2025-11-17 12:17:19 [main] INFO  e.s.nlp.tagger.maxent.MaxentTagger - Loading POS tagger from edu/stanford/nlp/models/pos-tagger/english-left3words-distsim.tagger ... done [0.4 sec].
+2025-11-17 12:17:19 [main] INFO  e.s.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+2025-11-17 12:17:19 [main] INFO  c.utopiahire.backend.config.AiConfig - Initializing Stanford CoreNLP pipeline for Arabic...
+2025-11-17 12:17:19 [main] INFO  c.utopiahire.backend.config.AiConfig - Arabic CoreNLP pipeline initialized successfully
+2025-11-17 12:17:19 [main] INFO  e.s.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+2025-11-17 12:17:19 [main] INFO  e.s.n.i.a.process.ArabicSegmenter - Loaded ArabicTokenizer with options: null
+2025-11-17 12:17:19 [main] INFO  e.s.nlp.sequences.SeqClassifierFlags - featureFactory=edu.stanford.nlp.international.arabic.process.StartAndEndArabicSegmenterFeatureFactory
+2025-11-17 12:17:19 [main] INFO  e.s.nlp.sequences.SeqClassifierFlags - model=edu/stanford/nlp/models/segmenter/arabic/arabic-segmenter-atb+bn+arztrain.ser.gz
+2025-11-17 12:17:20 [main] INFO  e.s.n.ie.AbstractSequenceClassifier - Loading classifier from edu/stanford/nlp/models/segmenter/arabic/arabic-segmenter-atb+bn+arztrain.ser.gz ... done [0.8 sec].
+2025-11-17 12:17:20 [main] INFO  e.s.nlp.pipeline.StanfordCoreNLP - Adding annotator pos
+2025-11-17 12:17:21 [main] INFO  e.s.nlp.tagger.maxent.MaxentTagger - Loading POS tagger from edu/stanford/nlp/models/pos-tagger/english-left3words-distsim.tagger ... done [0.4 sec].
+2025-11-17 12:17:21 [main] INFO  c.utopiahire.backend.config.AiConfig - Initializing Stanford CoreNLP pipeline for French...
+2025-11-17 12:17:21 [main] INFO  c.utopiahire.backend.config.AiConfig - French CoreNLP pipeline initialized successfully
+2025-11-17 12:17:21 [main] INFO  e.s.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+2025-11-17 12:17:21 [main] INFO  e.s.nlp.pipeline.StanfordCoreNLP - Adding annotator pos
+2025-11-17 12:17:21 [main] INFO  e.s.nlp.tagger.maxent.MaxentTagger - Loading POS tagger from edu/stanford/nlp/models/pos-tagger/french-ud.tagger ... done [0.1 sec].
+2025-11-17 12:17:21 [main] INFO  e.s.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+2025-11-17 12:17:21 [main] INFO  c.u.backend.service.EmbeddingService - === INITIALIZING EMBEDDING SERVICE ===
+2025-11-17 12:17:21 [main] INFO  c.u.backend.service.EmbeddingService - 🚀 HuggingFace API key detected - Using PRODUCTION transformer embeddings
+2025-11-17 12:17:21 [main] INFO  c.u.backend.service.EmbeddingService -    Model: sentence-transformers/all-MiniLM-L6-v2
+2025-11-17 12:17:21 [main] INFO  c.u.backend.service.EmbeddingService -    Expected accuracy: 60-80%+ match scores
+2025-11-17 12:17:21 [main] INFO  c.u.backend.service.EmbeddingService - Embedding Dimension: 384
+2025-11-17 12:17:21 [main] INFO  c.u.backend.service.EmbeddingService - ===========================================
+2025-11-17 12:17:21 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-11-17 12:17:21 [main] INFO  c.u.backend.config.AsyncConfig - Configuring async task executor for AI processing...
+2025-11-17 12:17:21 [main] INFO  c.u.backend.config.AsyncConfig - Async executor configured: corePoolSize=4, maxPoolSize=8
+2025-11-17 12:17:21 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-11-17 12:17:21 [main] WARN  o.s.aop.framework.CglibAopProxy - Unable to proxy interface-implementing method [public final void org.springframework.web.filter.OncePerRequestFilter.doFilter(jakarta.servlet.ServletRequest,jakarta.servlet.ServletResponse,jakarta.servlet.FilterChain) throws jakarta.servlet.ServletException,java.io.IOException] because it is marked as final, consider using interface-based JDK proxies instead.
+2025-11-17 12:17:21 [main] WARN  o.s.aop.framework.CglibAopProxy - Unable to proxy interface-implementing method [public final void org.springframework.web.filter.GenericFilterBean.init(jakarta.servlet.FilterConfig) throws jakarta.servlet.ServletException] because it is marked as final, consider using interface-based JDK proxies instead.
+2025-11-17 12:17:21 [main] DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, JwtAuthenticationFilter$$SpringCGLIB$$0, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2025-11-17 12:17:22 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2025-11-17 12:17:22 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-11-17 12:17:22 [main] INFO  c.u.b.UtopiahireBackendApplication - Started UtopiahireBackendApplication in 6.041 seconds (process running for 6.451)
+2025-11-17 12:17:22 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 12:17:22 [main] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+    limit
+        ?
+2025-11-17 12:17:22 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 12:17:22 [main] DEBUG org.hibernate.SQL - 
+    /* insert for
+        com.utopiahire.backend.model.User */insert 
+    into
+        users (accountNonExpired, accountNonLocked, created_at, credentialsNonExpired, email, email_monitoring_enabled, enabled, githubUsername, last_login, linkedinUrl, monitoring_email, monitoring_email_host, monitoring_email_password, monitoring_email_port, passwordHash, role, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2025-11-17 12:17:22 [main] DEBUG org.hibernate.SQL - 
+    select
+        last_insert_rowid()
+2025-11-17 12:17:22 [main] INFO  c.u.b.s.impl.UserDetailsServiceImpl - Default test user created: testuser
+2025-11-17 12:18:09 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-11-17 12:18:09 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-11-17 12:18:09 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-11-17 12:18:09 [http-nio-8080-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/auth/register
+2025-11-17 12:18:09 [http-nio-8080-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing POST /api/auth/register
+2025-11-17 12:18:09 [http-nio-8080-exec-3] DEBUG c.u.b.s.impl.UserDetailsServiceImpl - Loading user by username: Gharsallah islem
+2025-11-17 12:18:09 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2025-11-17 12:18:09 [http-nio-8080-exec-3] ERROR c.u.b.filter.JwtAuthenticationFilter - Error processing JWT token: User not found: Gharsallah islem
+2025-11-17 12:18:09 [http-nio-8080-exec-3] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-11-17 12:18:09 [http-nio-8080-exec-3] DEBUG o.s.security.web.FilterChainProxy - Secured POST /api/auth/register
+2025-11-17 12:18:09 [http-nio-8080-exec-3] INFO  c.u.backend.filter.LoggingFilter - Request: POST /api/auth/register from 0:0:0:0:0:0:0:1
+2025-11-17 12:18:10 [http-nio-8080-exec-3] INFO  c.u.b.controller.AuthController - Registration request for user: null
+2025-11-17 12:18:10 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+    limit
+        ?
+2025-11-17 12:18:10 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    /* insert for
+        com.utopiahire.backend.model.User */insert 
+    into
+        users (accountNonExpired, accountNonLocked, created_at, credentialsNonExpired, email, email_monitoring_enabled, enabled, githubUsername, last_login, linkedinUrl, monitoring_email, monitoring_email_host, monitoring_email_password, monitoring_email_port, passwordHash, role, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2025-11-17 12:18:10 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        last_insert_rowid()
+2025-11-17 12:18:10 [http-nio-8080-exec-3] INFO  c.u.b.service.impl.AuthServiceImpl - New user registered: Gharsallah islem
+2025-11-17 12:18:10 [http-nio-8080-exec-3] INFO  c.u.backend.filter.LoggingFilter - Response: POST /api/auth/register - Status: 200 - Duration: 329ms
+2025-11-17 12:18:10 [http-nio-8080-exec-6] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/footprint/github?username=Gharsallah-Islem
+2025-11-17 12:18:10 [http-nio-8080-exec-4] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/footprint/github?username=Gharsallah-Islem
+2025-11-17 12:18:10 [http-nio-8080-exec-4] DEBUG c.u.b.s.impl.UserDetailsServiceImpl - Loading user by username: Gharsallah islem
+2025-11-17 12:18:10 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2025-11-17 12:18:10 [http-nio-8080-exec-4] DEBUG c.u.b.filter.JwtAuthenticationFilter - User Gharsallah islem authenticated successfully
+2025-11-17 12:18:10 [http-nio-8080-exec-4] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/footprint/github?username=Gharsallah-Islem
+2025-11-17 12:18:10 [http-nio-8080-exec-4] INFO  c.u.backend.filter.LoggingFilter - Request: GET /api/footprint/github from 0:0:0:0:0:0:0:1
+2025-11-17 12:18:10 [http-nio-8080-exec-4] INFO  c.u.b.controller.FootprintController - 📊 Received GitHub footprint request for: Gharsallah-Islem
+2025-11-17 12:18:10 [http-nio-8080-exec-4] INFO  c.u.backend.service.FootprintService - 🔍 Analyzing GitHub footprint for: Gharsallah-Islem
+2025-11-17 12:18:11 [http-nio-8080-exec-4] INFO  c.u.backend.service.FootprintService - ✅ GitHub footprint analyzed: 20 repos, 8 stars, 55.0/100 score
+2025-11-17 12:18:11 [http-nio-8080-exec-4] INFO  c.u.backend.filter.LoggingFilter - Response: GET /api/footprint/github - Status: 200 - Duration: 1469ms
+2025-11-17 12:18:25 [http-nio-8080-exec-7] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/applications/my-applications
+2025-11-17 12:18:25 [http-nio-8080-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/applications/my-applications
+2025-11-17 12:18:25 [http-nio-8080-exec-2] DEBUG c.u.b.s.impl.UserDetailsServiceImpl - Loading user by username: Gharsallah islem
+2025-11-17 12:18:25 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2025-11-17 12:18:25 [http-nio-8080-exec-2] DEBUG c.u.b.filter.JwtAuthenticationFilter - User Gharsallah islem authenticated successfully
+2025-11-17 12:18:25 [http-nio-8080-exec-2] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/applications/my-applications
+2025-11-17 12:18:25 [http-nio-8080-exec-2] INFO  c.u.backend.filter.LoggingFilter - Request: GET /api/applications/my-applications from 0:0:0:0:0:0:0:1
+2025-11-17 12:18:25 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2025-11-17 12:18:25 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        a1_0.id,
+        a1_0.applied_at,
+        a1_0.cover_letter,
+        a1_0.job_id,
+        a1_0.match_score,
+        a1_0.semantic_score,
+        a1_0.skill_match_score,
+        a1_0.status,
+        a1_0.updated_at,
+        a1_0.user_id 
+    from
+        applications a1_0 
+    where
+        a1_0.user_id=?
+2025-11-17 12:18:26 [http-nio-8080-exec-2] INFO  c.u.b.c.ApplicationController - Retrieved 0 applications for user Gharsallah islem
+2025-11-17 12:18:26 [http-nio-8080-exec-2] INFO  c.u.backend.filter.LoggingFilter - Response: GET /api/applications/my-applications - Status: 200 - Duration: 30ms
+2025-11-17 12:18:26 [http-nio-8080-exec-8] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/applications/email-config
+2025-11-17 12:18:26 [http-nio-8080-exec-9] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/applications/email-config
+2025-11-17 12:18:26 [http-nio-8080-exec-9] DEBUG c.u.b.s.impl.UserDetailsServiceImpl - Loading user by username: Gharsallah islem
+2025-11-17 12:18:26 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2025-11-17 12:18:26 [http-nio-8080-exec-9] DEBUG c.u.b.filter.JwtAuthenticationFilter - User Gharsallah islem authenticated successfully
+2025-11-17 12:18:26 [http-nio-8080-exec-9] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/applications/email-config
+2025-11-17 12:18:26 [http-nio-8080-exec-9] INFO  c.u.backend.filter.LoggingFilter - Request: GET /api/applications/email-config from 0:0:0:0:0:0:0:1
+2025-11-17 12:18:26 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2025-11-17 12:18:26 [http-nio-8080-exec-9] INFO  c.u.backend.filter.LoggingFilter - Response: GET /api/applications/email-config - Status: 200 - Duration: 9ms
+2025-11-17 12:18:30 [http-nio-8080-exec-10] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/footprint/github?username=Gharsallah-Islem
+2025-11-17 12:18:30 [http-nio-8080-exec-10] DEBUG c.u.b.s.impl.UserDetailsServiceImpl - Loading user by username: Gharsallah islem
+2025-11-17 12:18:30 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2025-11-17 12:18:30 [http-nio-8080-exec-10] DEBUG c.u.b.filter.JwtAuthenticationFilter - User Gharsallah islem authenticated successfully
+2025-11-17 12:18:30 [http-nio-8080-exec-10] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/footprint/github?username=Gharsallah-Islem
+2025-11-17 12:18:30 [http-nio-8080-exec-10] INFO  c.u.backend.filter.LoggingFilter - Request: GET /api/footprint/github from 0:0:0:0:0:0:0:1
+2025-11-17 12:18:30 [http-nio-8080-exec-10] INFO  c.u.b.controller.FootprintController - 📊 Received GitHub footprint request for: Gharsallah-Islem
+2025-11-17 12:18:30 [http-nio-8080-exec-10] INFO  c.u.backend.service.FootprintService - 🔍 Analyzing GitHub footprint for: Gharsallah-Islem
+2025-11-17 12:18:30 [http-nio-8080-exec-10] INFO  c.u.backend.service.FootprintService - ✅ GitHub footprint analyzed: 20 repos, 8 stars, 55.0/100 score
+2025-11-17 12:18:30 [http-nio-8080-exec-10] INFO  c.u.backend.filter.LoggingFilter - Response: GET /api/footprint/github - Status: 200 - Duration: 274ms
+2025-11-17 12:18:34 [http-nio-8080-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/jobs
+2025-11-17 12:18:34 [http-nio-8080-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/jobs
+2025-11-17 12:18:34 [http-nio-8080-exec-3] DEBUG c.u.b.s.impl.UserDetailsServiceImpl - Loading user by username: Gharsallah islem
+2025-11-17 12:18:34 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2025-11-17 12:18:34 [http-nio-8080-exec-3] DEBUG c.u.b.filter.JwtAuthenticationFilter - User Gharsallah islem authenticated successfully
+2025-11-17 12:18:34 [http-nio-8080-exec-3] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/jobs
+2025-11-17 12:18:34 [http-nio-8080-exec-3] INFO  c.u.backend.filter.LoggingFilter - Request: GET /api/jobs from 0:0:0:0:0:0:0:1
+2025-11-17 12:18:34 [http-nio-8080-exec-3] INFO  c.u.backend.controller.JobController - Fetching all jobs
+2025-11-17 12:18:34 [http-nio-8080-exec-3] INFO  c.u.backend.controller.JobController - Returning 11 jobs
+2025-11-17 12:18:34 [http-nio-8080-exec-3] INFO  c.u.backend.filter.LoggingFilter - Response: GET /api/jobs - Status: 200 - Duration: 22ms
+2025-11-17 12:18:56 [http-nio-8080-exec-6] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/orchestrate/analyze
+2025-11-17 12:18:56 [http-nio-8080-exec-4] DEBUG o.s.security.web.FilterChainProxy - Securing POST /api/orchestrate/analyze
+2025-11-17 12:18:56 [http-nio-8080-exec-4] DEBUG c.u.b.s.impl.UserDetailsServiceImpl - Loading user by username: Gharsallah islem
+2025-11-17 12:18:56 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2025-11-17 12:18:56 [http-nio-8080-exec-4] DEBUG c.u.b.filter.JwtAuthenticationFilter - User Gharsallah islem authenticated successfully
+2025-11-17 12:18:56 [http-nio-8080-exec-4] DEBUG o.s.security.web.FilterChainProxy - Secured POST /api/orchestrate/analyze
+2025-11-17 12:18:56 [http-nio-8080-exec-4] INFO  c.u.backend.filter.LoggingFilter - Request: POST /api/orchestrate/analyze from 0:0:0:0:0:0:0:1
+2025-11-17 12:18:56 [http-nio-8080-exec-4] INFO  c.u.b.c.OrchestrationController - 🎯 Received comprehensive analysis request
+2025-11-17 12:18:56 [http-nio-8080-exec-4] INFO  c.u.b.c.OrchestrationController -    Resume: CV.pdf, GitHub: Gharsallah-Islem, Language: en, TopN: 5
+2025-11-17 12:18:56 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService - 🚀 Starting comprehensive analysis pipeline...
+2025-11-17 12:18:56 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    Resume: CV.pdf, GitHub: Gharsallah-Islem, Language: en
+2025-11-17 12:18:56 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService - 📄 Step 1/7: Parsing resume...
+2025-11-17 12:18:56 [http-nio-8080-exec-4] INFO  c.u.backend.service.ResumeService - Starting resume parsing for file: CV.pdf (121681 bytes)
+2025-11-17 12:18:56 [http-nio-8080-exec-4] DEBUG c.u.b.service.EncryptionService - 🔒 Encrypting 121681 bytes with AES-256
+2025-11-17 12:18:56 [http-nio-8080-exec-4] DEBUG c.u.b.service.EncryptionService - ✅ Encryption successful: 121681 bytes → 121712 bytes
+2025-11-17 12:18:56 [http-nio-8080-exec-4] INFO  c.u.backend.service.ResumeService - 🔒 File encrypted with AES-256 (121681 bytes → 121712 bytes)
+2025-11-17 12:18:56 [http-nio-8080-exec-4] DEBUG c.u.b.service.EncryptionService - 🔓 Decrypting 121712 bytes with AES-256
+2025-11-17 12:18:56 [http-nio-8080-exec-4] DEBUG c.u.b.service.EncryptionService - ✅ Decryption successful: 121712 bytes → 121681 bytes
+2025-11-17 12:18:56 [http-nio-8080-exec-4] DEBUG c.u.backend.service.ResumeService - 🔓 File decrypted in memory for processing
+2025-11-17 12:18:57 [http-nio-8080-exec-4] DEBUG c.u.backend.service.ResumeService - Extracted 2529 characters from PDF
+2025-11-17 12:18:57 [http-nio-8080-exec-4] INFO  c.u.b.service.AnonymizationService - 🔒 Anonymizing resume text (2529 chars)
+2025-11-17 12:18:57 [http-nio-8080-exec-4] DEBUG c.u.b.service.AnonymizationService -    ✓ Removed 1 email addresses
+2025-11-17 12:18:57 [http-nio-8080-exec-4] DEBUG c.u.b.service.AnonymizationService -    ✓ Removed 1 phone numbers
+2025-11-17 12:18:57 [http-nio-8080-exec-4] DEBUG c.u.b.service.AnonymizationService -    ✓ Removed 0 addresses
+2025-11-17 12:18:57 [http-nio-8080-exec-4] DEBUG c.u.b.service.AnonymizationService -    ✓ Removed 0 ZIP codes
+2025-11-17 12:18:57 [http-nio-8080-exec-4] DEBUG c.u.b.service.AnonymizationService -    ✓ Removed name from header: line 1
+2025-11-17 12:18:57 [http-nio-8080-exec-4] DEBUG c.u.b.service.AnonymizationService -    ✓ Removed name from header: line 3
+2025-11-17 12:18:57 [http-nio-8080-exec-4] INFO  c.u.b.service.AnonymizationService - ✅ Anonymization complete: 2 PII items removed
+2025-11-17 12:18:57 [http-nio-8080-exec-4] INFO  c.u.backend.service.ResumeService - 🔒 Resume anonymized: AnonymizationReport{emails=1, phones=1, addresses=0, total=2, piiRemaining=false}
+2025-11-17 12:18:57 [http-nio-8080-exec-4] INFO  c.u.backend.service.ResumeService - Processing resume in language: en
+2025-11-17 12:18:58 [http-nio-8080-exec-4] DEBUG c.u.backend.service.ResumeService - ATS Scores - Format: 76.4, Content: 50.0, Keywords: 100.0, Structure: 55.0, Overall: 70.1
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.backend.service.ResumeService - Successfully parsed resume: 3 sections, 58 skills, 0 experience entries, ATS score: 70.1/100
+2025-11-17 12:18:58 [http-nio-8080-exec-4] DEBUG c.u.backend.service.ResumeService - 🧹 Decrypted data wiped from memory
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    ✅ Extracted 58 skills from resume, ATS Score: 70.1/100
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService - ✍️ Step 2/7: Analyzing resume for improvements...
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.ResumeRewriterService - 🔍 Analyzing resume for improvements: CV.pdf
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.ResumeRewriterService - ✅ Resume analysis complete: 3 suggestions, 60/100 improvement potential
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    ✅ Generated 3 improvement suggestions, 60/100 improvement potential
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService - 🔍 Step 3/7: Analyzing digital footprint...
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.backend.service.FootprintService - 🔍 Analyzing GitHub footprint for: Gharsallah-Islem
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.backend.service.FootprintService - ✅ GitHub footprint analyzed: 20 repos, 8 stars, 55.0/100 score
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    ✅ GitHub profile analyzed: 55.0/100 score
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService - 💼 Step 4/7: Loading and scraping job listings...
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    🔍 Scraping jobs: title='Full Stack Developer', location='Remote', skills=[Spring Boot, Sql, Python, Go, Angular]
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    📝 Original skills count: 58, Filtered to: 10
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    📞 Calling jobScraperService.searchJobs()...
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - ═══════════════════════════════════════════════════════
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - 🔍 JOB SCRAPER CALLED!
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService -    Title: 'Full Stack Developer'
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService -    Location: 'Remote'
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService -    Skills: [Spring Boot, Sql, Python, Go, Angular, Java, Php, Oauth, React, Kotlin]
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService -    Experience Level: 'Entry'
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService -    Limit: 20
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - ═══════════════════════════════════════════════════════
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - 🔄 FETCHING FRESH JOBS from JSearch API for: Full Stack Developer_Remote_Entry
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - ✅ RapidAPI key is configured: 85414bc6...a470 (length: 50)
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - 🌐 Calling JSearch API with query: 'Full Stack Developer', location: 'Remote'
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - 🌐 Fetching jobs from JSearch API: query='Full Stack Developer', location='Remote'
+2025-11-17 12:18:58 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService -    🌍 Searching globally (no location filter) for better results
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - 📡 JSearch API Response Status: 200
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - ✅ JSearch API call successful, parsing response...
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - 📦 Response preview (first 500 chars): {"status":"OK","request_id":"2c6d9f5c-8c9e-414d-a6fb-8efc6bfc914b","parameters":{"query":"Full Stack Developer","page":1,"num_pages":1,"country":"us","language":"en"},"data":[{"job_id":"24zEBhZOe4wYvgKMAAAAAA==","job_title":"Full Stack web developer","employer_name":"Vidoori","employer_logo":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAgaIbeGdTxNvF2T4Usc-v6lIkLs4ArgsiztPj&s=0","employer_website":"https://www.vidoori.com","job_publisher":"Indeed","job_employment_type":"Full-time","job...
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - 📊 Parsed 10 jobs from JSearch response
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - 📊 Parsed 10 jobs from response
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - 📥 Received 10 jobs from JSearch API
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - ✨ Enriched and filtered to 10 relevant jobs
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.JobScraperService - ✅ Successfully scraped 10 jobs for profile
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    📥 Scraper returned 10 jobs
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    ✅ Successfully scraped 10 real jobs from JSearch API
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    📋 Sample scraped job: 'Full Stack web developer' at 'Vidoori' (source: Indeed)
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    📂 Loaded 11 local jobs from CSV
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    ✅ Total jobs for matching: 21 (10 scraped + 11 local)
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService - 🎯 Step 5/7: Matching resume to jobs...
+2025-11-17 12:19:02 [http-nio-8080-exec-4] INFO  c.u.b.service.JobMatcherService - Matching resume to 21 jobs, returning top 5
+2025-11-17 12:19:02 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:03 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:03 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:03 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:03 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:03 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:03 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:04 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:04 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:04 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:04 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:04 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:04 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:05 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:05 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:05 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:05 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:05 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:05 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:05 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:06 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:06 [http-nio-8080-exec-4] WARN  c.u.backend.service.EmbeddingService - Transformer API call failed, falling back to TF-IDF: HuggingFace API error: {"error":"https://api-inference.huggingface.co is no longer supported. Please use https://router.huggingface.co/hf-inference instead."}
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.b.service.JobMatcherService - Found 5 top matches. Best match score: 58.9/100
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    ✅ Top 5 matches found. Best: 58.9/100
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService - ⚖️ Step 6/7: Auditing jobs for bias...
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.backend.service.BiasAuditor - 🔍 Auditing job 'Full Stack Mobile & Web Developer' for bias...
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.backend.service.BiasAuditor - ✅ Bias audit complete: 0 issues, 0.0/100 score, LOW risk
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.backend.service.BiasAuditor - 🔍 Auditing job 'Full Stack Developer' for bias...
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.backend.service.BiasAuditor - ✅ Bias audit complete: 0 issues, 0.0/100 score, LOW risk
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.backend.service.BiasAuditor - 🔍 Auditing job 'Full Stack Developer III (Senior) - U.S. Citizenship Required' for bias...
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.backend.service.BiasAuditor - ✅ Bias audit complete: 2 issues, 18.0/100 score, MEDIUM risk
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.backend.service.BiasAuditor - 🔍 Auditing job 'Full Stack Web Developer' for bias...
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.backend.service.BiasAuditor - ✅ Bias audit complete: 1 issues, 3.0/100 score, LOW risk
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.backend.service.BiasAuditor - 🔍 Auditing job 'Intermediate Full Stack Developer' for bias...
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.backend.service.BiasAuditor - ✅ Bias audit complete: 1 issues, 3.0/100 score, LOW risk
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    ✅ Bias audit complete: 5/5 jobs compliant
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService - 💡 Step 7/7: Generating career insights...
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService - ✨ Analysis complete in 9313ms
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    📊 Candidate Score: 75.2/100
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.b.service.OrchestrationService -    🎯 Market Readiness: GOOD
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.b.c.OrchestrationController - ✅ Analysis successful - Candidate Score: 75.2/100, Readiness: GOOD
+2025-11-17 12:19:06 [http-nio-8080-exec-4] INFO  c.u.backend.filter.LoggingFilter - Response: POST /api/orchestrate/analyze - Status: 200 - Duration: 9400ms
+2025-11-17 12:22:22 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 12:22:22 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 12:27:22 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 12:27:22 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 12:30:00 [scheduling-1] INFO  c.u.b.service.EmailMonitoringService - 📧 Starting scheduled email monitoring for all users...
+2025-11-17 12:30:00 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0
+2025-11-17 12:30:00 [scheduling-1] INFO  c.u.b.service.EmailMonitoringService - 📧 No users have email monitoring configured
+2025-11-17 12:32:22 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 12:32:22 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 12:37:22 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 12:37:22 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 12:42:22 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 12:42:22 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 12:47:22 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 12:47:22 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 12:52:22 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 12:52:22 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 12:57:22 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 12:57:22 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 13:00:00 [scheduling-1] INFO  c.u.b.service.EmailMonitoringService - 📧 Starting scheduled email monitoring for all users...
+2025-11-17 13:00:00 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0
+2025-11-17 13:00:00 [scheduling-1] INFO  c.u.b.service.EmailMonitoringService - 📧 No users have email monitoring configured
+2025-11-17 13:02:22 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 13:02:22 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:50 [scheduling-2] INFO  c.u.b.service.EmailMonitoringService - 📧 Starting scheduled email monitoring for all users...
+2025-11-17 14:45:50 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:50 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0
+2025-11-17 14:45:50 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:50 [scheduling-2] INFO  c.u.b.service.EmailMonitoringService - 📧 No users have email monitoring configured
+2025-11-17 14:45:51 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:51 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:51 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:51 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:51 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:51 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:52 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:52 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:52 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:52 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:52 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:52 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:52 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:52 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:52 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:52 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:52 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:52 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:52 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:52 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:53 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:53 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:53 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:53 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:53 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:53 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:53 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:53 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:53 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:53 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:53 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:53 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:54 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:54 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:54 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:54 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 14:45:54 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 14:45:54 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 15:22:25 [scheduling-2] INFO  c.u.b.service.EmailMonitoringService - 📧 Starting scheduled email monitoring for all users...
+2025-11-17 15:22:25 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 15:22:25 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0
+2025-11-17 15:22:25 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 15:22:25 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 15:22:25 [scheduling-2] INFO  c.u.b.service.EmailMonitoringService - 📧 No users have email monitoring configured
+2025-11-17 15:22:25 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 15:22:25 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 15:22:25 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 15:22:25 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 15:22:25 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 15:22:25 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 15:22:25 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 15:22:25 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 15:22:25 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 15:22:25 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 15:22:25 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 15:22:25 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 15:22:25 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 15:27:22 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 15:27:22 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 15:30:00 [scheduling-1] INFO  c.u.b.service.EmailMonitoringService - 📧 Starting scheduled email monitoring for all users...
+2025-11-17 15:30:00 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.accountNonExpired,
+        u1_0.accountNonLocked,
+        u1_0.created_at,
+        u1_0.credentialsNonExpired,
+        u1_0.email,
+        u1_0.email_monitoring_enabled,
+        u1_0.enabled,
+        u1_0.githubUsername,
+        u1_0.last_login,
+        u1_0.linkedinUrl,
+        u1_0.monitoring_email,
+        u1_0.monitoring_email_host,
+        u1_0.monitoring_email_password,
+        u1_0.monitoring_email_port,
+        u1_0.passwordHash,
+        u1_0.role,
+        u1_0.username 
+    from
+        users u1_0
+2025-11-17 15:30:00 [scheduling-1] INFO  c.u.b.service.EmailMonitoringService - 📧 No users have email monitoring configured
+2025-11-17 15:32:22 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 15:32:22 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 15:37:22 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 15:37:22 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 15:42:22 [scheduling-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 15:42:22 [scheduling-1] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up
+2025-11-17 15:47:22 [scheduling-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        sd1_0.session_id,
+        sd1_0.anonymized_data,
+        sd1_0.expiration 
+    from
+        session_data sd1_0 
+    where
+        sd1_0.expiration<?
+2025-11-17 15:47:22 [scheduling-2] DEBUG c.u.b.service.SessionCleanupService - ✓ No expired sessions to clean up

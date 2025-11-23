@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  utopiahire-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: utopiahire-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - JWT_SECRET=${JWT_SECRET:-404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+      - AES_KEY=${AES_KEY:-MySecretAESKey123456789012345678}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - utopiahire-network
+
+networks:
+  utopiahire-network:
+    driver: bridge
+
+volumes:
+  logs:
+  data:
+
